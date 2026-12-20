@@ -1,63 +1,62 @@
 # Databricks Lakehouse Project
 
-> A portfolio project focused on modern data engineering with the Databricks Lakehouse architecture.
+An analytics engineering portfolio project building a layered data platform in Databricks. The current implementation covers CSV ingestion into Bronze Delta tables; the Silver, Gold, and reporting layers are planned work.
 
-**Project status:** Repository initialized. Architecture, pipelines, implementation details, and validation evidence will be added as they are developed.
+## Current implementation
 
-## Overview
+The Bronze notebook at [`Bike_Lakehouse_2026/Bronze Layer/Bronze.ipynb`](Bike_Lakehouse_2026/Bronze%20Layer/Bronze.ipynb):
 
-This repository is intended to document an end-to-end lakehouse implementation, from ingestion to data modeling and analytics-ready datasets. It will separate project design, actual implementation, test evidence, and operational considerations to make technical contributions easy to review.
+- Reads customer, product, and sales detail CSV files with Apache Spark.
+- Writes the data to Databricks tables in the `databricks_lakehouse_project.bronze` schema.
+- Includes SQL queries to inspect the resulting Bronze tables.
 
-## Planned architecture
+The notebook uses Databricks Volumes for its source paths. Replace those paths with locations in your workspace before running it. The table writes use overwrite mode.
 
-```text
-Data sources
-     |
-     v
-Ingestion / landing
-     |
-     v
-Bronze (raw) --> Silver (validated / standardized) --> Gold (analytics-ready)
-                                                        |
-                                                        v
-                                               BI / reporting / analysis
-```
-
-This is a **proposed architecture**, not a claim that the pipeline is already running.
-
-## Project evidence checklist
-
-- [ ] Define source datasets, business problem, and expected outputs
-- [ ] Add a diagram of the implemented architecture
-- [ ] Commit reproducible notebooks or scripts
-- [ ] Explain ingestion, incremental loads, and data quality checks
-- [ ] Document transformations and dimensional models
-- [ ] Include representative tests, run outputs, and performance measurements
-- [ ] Write setup instructions and an environment configuration example
-- [ ] Add screenshots only when they demonstrate real executed results
-
-## Proposed repository structure
+## Architecture direction
 
 ```text
-docs/               Architecture and design decisions
-src/                Pipelines, notebooks, SQL or reusable code
-tests/              Data-quality and pipeline checks
-config/             Safe example configuration
-assets/             Architecture diagrams and verified screenshots
+CSV source files
+      |
+      v
+Bronze: landed source data
+      |
+      v
+Silver: validated and standardized data (planned)
+      |
+      v
+Gold: analytics-ready models (planned)
+      |
+      v
+BI and reporting (planned)
 ```
 
-Directories will be added with their actual contents.
+Only the Bronze ingestion work is currently represented in the repository. Silver and Gold models, automated quality tests, orchestration, and BI outputs have not yet been added.
 
-## Reproducibility
+## Skills demonstrated
 
-Setup and execution commands will be documented after the implementation has been committed and verified. Do not commit credentials, workspace tokens, production exports, or personal data.
+- Databricks notebooks and Apache Spark
+- PySpark CSV ingestion
+- Delta table writes
+- Databricks SQL for table inspection
+- Layered lakehouse design
+
+## Repository layout
+
+```text
+Bike_Lakehouse_2026/
+└── Bronze Layer/
+    └── Bronze.ipynb
+README.md
+```
 
 ## Next steps
 
-1. Confirm the use case and data source.
-2. Add the working Databricks pipeline and configuration examples.
-3. Attach test evidence and clear setup instructions.
+1. Parameterize the source locations and document workspace setup.
+2. Add schema and data quality checks for the Bronze tables.
+3. Build Silver transformations and document their business rules.
+4. Add Gold dimensional models for analytics use cases.
+5. Include reproducible validation and execution evidence.
 
----
+## Data and credentials
 
-**Portfolio note:** This README distinguishes plans from verified implementations. It will be updated as actual code and results are available.
+Do not commit production data, personal information, workspace tokens, or credentials. Use synthetic or public sample data when sharing examples.
